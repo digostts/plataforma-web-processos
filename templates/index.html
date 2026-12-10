@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plataforma de Processos - Beta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="topo">
+            <div>
+                <p class="etiqueta">PROJETO ACADÊMICO · VERSÃO BETA</p>
+                <h1>Plataforma Web de Integração e Automação de Processos</h1>
+                <p class="subtitulo">Cadastro simples e acompanhamento de atividades por etapa.</p>
+            </div>
+            <a class="botao" href="{{ url_for('novo_processo') }}">Novo processo</a>
+        </header>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="aviso {{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if erro %}
+            <section class="aviso erro">
+                Não foi possível conectar ao MySQL. Confira as configurações no arquivo de ambiente e execute o script schema.sql.
+                <small>{{ erro }}</small>
+            </section>
+        {% endif %}
+
+        <section class="painel">
+            <div class="painel-titulo">
+                <h2>Processos cadastrados</h2>
+                <span>{{ processos|length }} registro(s)</span>
+            </div>
+            {% if processos %}
+                <div class="lista">
+                    {% for processo in processos %}
+                        <article class="processo">
+                            <div class="processo-info">
+                                <h3>{{ processo.titulo }}</h3>
+                                <p>{{ processo.descricao or 'Sem descrição.' }}</p>
+                                <small>Responsável: {{ processo.responsavel or 'Não informado' }}</small>
+                            </div>
+                            <form class="status-form" action="{{ url_for('atualizar_status', processo_id=processo.id) }}" method="post">
+                                <label for="status-{{ processo.id }}">Etapa</label>
+                                <select id="status-{{ processo.id }}" name="status">
+                                    {% for status in status_validos %}
+                                        <option value="{{ status }}" {% if status == processo.status %}selected{% endif %}>{{ status }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit">Atualizar</button>
+                            </form>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="vazio">Nenhum processo cadastrado. Use “Novo processo” para começar.</p>
+            {% endif %}
+        </section>
+        <footer>Protótipo demonstrativo. Não utilizar em ambiente de produção.</footer>
+    </main>
+</body>
+</html>
