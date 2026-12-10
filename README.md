@@ -47,7 +47,3 @@ Acesse `http://127.0.0.1:5000` no navegador.
 - Não integra serviços externos nesta versão.
 - Não possui notificações nem execução automática em segundo plano.
 - Utiliza o servidor de desenvolvimento do Flask; não é adequado para produção.
-
-## Observação sobre a origem
-
-Este repositório contém uma reconstrução demonstrativa de um possível projeto integrador acadêmico. O código foi preparado agora para representar um protótipo de escopo inicial; não é um registro histórico de código produzido durante o período letivo.
