@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Novo processo - Beta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container formulario-container">
+        <a class="voltar" href="{{ url_for('inicio') }}">← Voltar</a>
+        <section class="painel">
+            <p class="etiqueta">CADASTRO</p>
+            <h1>Novo processo</h1>
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="aviso {{ categoria }}">{{ mensagem }}</div>
+                {% endfor %}
+            {% endwith %}
+            <form class="formulario" method="post">
+                <label for="titulo">Título *</label>
+                <input id="titulo" name="titulo" maxlength="120" required>
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" rows="4"></textarea>
+
+                <label for="responsavel">Responsável</label>
+                <input id="responsavel" name="responsavel" maxlength="100">
+
+                <button type="submit">Salvar processo</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
